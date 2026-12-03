@@ -17,6 +17,27 @@ Maintain exactly one worklog at `worklog.md` in the repository root.
 
 - S3 is the working store: `s3://sagemaker-us-west-2-905180523122/Physical AI hackathon/`. Push every change there as work progresses so it stays in sync.
 - Push to GitHub only when the user explicitly asks.
+- Commits are authored by `abdul-basit-ai <178167554+abdul-basit-ai@users.noreply.github.com>` with no Co-Authored-By trailers or other identities.
+
+## Storage
+
+- Datasets, checkpoints, environments and caches go on the SageMaker volume `/home/ec2-user/SageMaker`, never on the root disk.
+- Run `Scripts/check_storage.sh` before large downloads or training, and after deleting runs.
+- Tell the user as soon as either disk reaches the warning level, so they can resize the volume in time.
+- Delete experiment runs that are no longer needed, and record deletions in `worklog.md`.
+
+## Presentation standards
+
+The workspace must stay clean, consistent and pleasant to read as it grows.
+
+- Every folder has a `README.md` that states its purpose, its contents and how to use it.
+- The main `README.md` keeps the structure tree and folder table current. Update them in the same change that adds, renames or removes a folder.
+- Folder names use Title Case and short nouns, such as `Data`, `Model`, `Scripts`.
+- File names are lowercase with underscores, such as `train_policy.py`.
+- Markdown uses one H1 per file, sentence-case headings, tables for listings and fenced code blocks with a language tag.
+- Code is formatted with the standard formatter for its language, such as `ruff format` for Python, and uses descriptive names instead of comments.
+- No clutter: no temporary files, caches, checkpoints, notebook outputs, `.DS_Store` or `__pycache__` in the workspace.
+- Before finishing a change, review the touched files and the main README as a reader would and fix anything inconsistent or untidy.
 
 ## Worklog format
 
