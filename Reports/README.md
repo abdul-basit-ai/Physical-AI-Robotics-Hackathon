@@ -10,11 +10,11 @@ Generated inspection reports, one folder per dataset. Each folder holds `report.
 
 ## Usage
 
-Generate a new report with `Scripts/inspect_dataset.py`, writing straight into this folder:
+From the repository root, generate a report with `Scripts/inspect_dataset.py` and write it into this folder.
 
 ```bash
-python "Physical AI hackathon/Scripts/inspect_dataset.py" <repo_id_or_folder> \
-    --out "Physical AI hackathon/Reports/<dataset_name>"
+python Scripts/inspect_dataset.py <repo_id_or_folder> \
+    --out "Reports/<dataset_name>"
 ```
 
 Add a row to the table above for every new report.
