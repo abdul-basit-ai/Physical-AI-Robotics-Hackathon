@@ -63,7 +63,7 @@ Use the IMEC bundle's venv and run from the bundle root (`IMECHackathon2026/IMEC
 **Step 1: dry run with the old policy (recommended first).** The assist only logs; the monitor is live.
 
 ```
-.venv\Scripts\python.exe "<path>\Physical AI hackathon\pick_assist\rollout_pick_assist.py" ^
+.venv\Scripts\python.exe "<repo-clone>\pick_assist\rollout_pick_assist.py" ^
   --strategy.type=base ^
   --policy.path=<old v4 policy, e.g. downloaded hack202612/act_v4_c50_aug_apple_v4> ^
   --policy.device=cuda ^

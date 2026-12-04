@@ -27,9 +27,11 @@ All environments live on the SageMaker volume because the root disk is nearly fu
 
 ## Usage
 
+Run these commands from the repository root.
+
 ```bash
-python "Physical AI hackathon/Scripts/inspect_dataset.py" lerobot/svla_so101_pickplace \
-    --out "Physical AI hackathon/Reports/svla_so101_pickplace"
+python Scripts/inspect_dataset.py lerobot/svla_so101_pickplace \
+    --out "Reports/svla_so101_pickplace"
 ```
 
 The first argument is a Hugging Face dataset repo id or a local dataset folder. Downloads go to `/home/ec2-user/SageMaker/datasets`. The report is `report.md` in the output folder, with plots next to it.
@@ -37,7 +39,7 @@ The first argument is a Hugging Face dataset repo id or a local dataset folder. 
 ### Training
 
 ```bash
-bash "Physical AI hackathon/Scripts/train_policy.sh" <dataset_repo_id> <run_name> [policy_type] [steps] [batch_size]
+bash Scripts/train_policy.sh <dataset_repo_id> <run_name> [policy_type] [steps] [batch_size]
 ```
 
 Defaults are `act`, 1000 steps and batch size 8, sized for quick experiments. Pass a larger step count for a real training run. Checkpoints go to `/home/ec2-user/SageMaker/runs/<run_name>` and the log to `/home/ec2-user/SageMaker/logs/<run_name>.log`. Extra `lerobot-train` options can follow the first five arguments. Training uses the `imec` env so checkpoints load on the event laptops; set `LEROBOT_ENV=/home/ec2-user/SageMaker/envs/lerobot` to train with LeRobot 0.7.0 instead.
@@ -47,7 +49,7 @@ Measured on the A10G with ACT at batch size 8: about 6 steps per second, 3.7 GB 
 ### Storage
 
 ```bash
-bash "Physical AI hackathon/Scripts/check_storage.sh"
+bash Scripts/check_storage.sh
 ```
 
 Exit code 0 means OK, 1 means a disk is above the warning level, 2 means a disk is above the stop level. Override the levels with `STORAGE_WARN_PCT` and `STORAGE_STOP_PCT`. `train_policy.sh` runs this check first and refuses to start at the stop level.

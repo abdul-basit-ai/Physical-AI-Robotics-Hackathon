@@ -16,10 +16,10 @@ Quick reference for the first hours of the apple-picking challenge. Robot, camer
 
 ## 2. Dataset checklist, first 30 minutes
 
-Run the inspection script, then watch at least five episodes end to end.
+From the repository root, run the inspection script, then watch at least five episodes end to end.
 
 ```bash
-python "Physical AI hackathon/Scripts/inspect_dataset.py" <repo_id_or_folder> --out "Physical AI hackathon/Reports/<name>"
+python Scripts/inspect_dataset.py <repo_id_or_folder> --out "Reports/<name>"
 ```
 
 - [ ] Which observations exist: cameras, joint state, suction state?

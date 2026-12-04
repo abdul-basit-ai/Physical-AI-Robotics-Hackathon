@@ -2,7 +2,7 @@
 
 ## Goal
 
-Physical AI & Robotics Hackathon workspace, organized into subfolders (Data, Model, etc.) under `Physical AI hackathon/`.
+Physical AI & Robotics Hackathon workspace. GitHub exposes the project folders at the repository root. The S3 working store retains its `Physical AI hackathon/` prefix.
 
 Challenge (imec): teach a robot arm with a suction gripper to pick only apples from an artificial tree with magnetically attached apples, pears and oranges, using learning from demonstration. Source: `Docs/challenge_briefing.md`.
 
@@ -22,6 +22,8 @@ Challenge (imec): teach a robot arm with a suction gripper to pick only apples f
   5. Claude adjusts the data advice or the training and repeats from step 2 or 3.
 
 ## Owners
+
+- Codex owns the requested GitHub layout update and path verification.
 
 - Manager: Claude (main session)
 
@@ -49,6 +51,8 @@ Challenge (imec): teach a robot arm with a suction gripper to pick only apples f
 - [x] Full LeRobot health check and storage management setup
 
 ## Decisions
+
+- The user requested that GitHub open directly to the project folders. Move `Docs/`, `Reports/`, `Scripts/` and `pick_assist/` to the root, and preserve the original workspace guide under `Docs/project_workflow.md`. Keep the S3 working-store prefix for SageMaker workflows.
 
 - Main folder is `Physical AI hackathon/`; `AGENTS.md`, `README.md` and `worklog.md` live at its root. Reason: the user wants one organized main directory that all agents follow.
 - S3 is the working store, GitHub is updated only on request. Consequence: GitHub may lag behind S3.
@@ -83,6 +87,8 @@ Challenge (imec): teach a robot arm with a suction gripper to pick only apples f
 - Storage thresholds: warn at 80%, stop at 95%. `train_policy.sh` refuses to start at the stop level. Reason: the user wants to be warned early so they can resize the volume beyond 4.6 TB.
 
 ## State
+
+- Flattened the GitHub project layout and updated relative documentation links and commands. Scripts, reports, and binary assets retain their original contents.
 
 - Working local clone: `~/repos/newcheck/r`. Old local clone `~/repos/hack` is obsolete.
 - Workspace contents: `README.md`, `AGENTS.md`, `worklog.md`, `Docs/` (briefing, event setup, cheat sheet, two organiser PDFs), `Reports/` (practice dataset report), `Scripts/` (`check_storage.sh`, `inspect_dataset.py`, `train_policy.sh`). Local and S3 are identical.
