@@ -1,0 +1,24 @@
+# apple_il keeps the V4 pipeline, from recipe to figures, and the real-arm evaluation tools. Rollout frames stay local.
+/*
+!/.gitignore
+!/v4_recipe.json
+!/build_v4.py
+!/build_v10.py
+!/prepare_dataset.py
+!/run_experiments.py
+!/job_status.py
+!/eval_replay.py
+!/v4_analysis.py
+!/v4_slide_figs.py
+!/analysis_plots.py
+!/fig_style.py
+!/policy_rollout.py
+!/arm_trials.py
+!/ARM_TRIALS.md
+!/camera_overlay.py
+!/view_oakd.py
+!/results/
+/results/*
+!/results/v4/
+!/results/camera_reference_v3_start.jpg
+!/results/arm_trials.csv

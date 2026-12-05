@@ -1,0 +1,1 @@
+hack202612/smolvla_fix8_aug_s3_apple_v3 checkpoints/020000/pretrained_model; n_action_steps 50 -> 10

@@ -1,0 +1,40 @@
+{
+  "user": "your-hf-username",
+  "k": 8,
+  "wrist": 0.0,
+  "note": "V4 recordings of 4 Dec 2026. val = L, L1, M, M1, N (never in train). No b1/g/g1 were recorded (b1 at 09:01 is an empty aborted folder).",
+  "splits": {
+    "v4_train": [
+      "apple_v4_a_hand_20261204_091707", "apple_v4_a1_hand_20261204_092049",
+      "apple_v4_b_hand_20261204_092324",
+      "apple_v4_c_hand_20261204_092953", "apple_v4_c1_hand_20261204_093209",
+      "apple_v4_d_hand_20261204_093428", "apple_v4_d1_hand_20261204_093709",
+      "apple_v4_e_hand_20261204_093957", "apple_v4_e1_hand_20261204_094218",
+      "apple_v4_f_hand_20261204_094433", "apple_v4_f1_hand_20261204_094655",
+      "apple_v4_h_hand_20261204_094922", "apple_v4_h1_hand_20261204_095138",
+      "apple_v4_i_hand_20261204_095426", "apple_v4_i1_hand_20261204_095906",
+      "apple_v4_j_hand_20261204_100217", "apple_v4_j1_hand_20261204_100647",
+      "apple_v4_k_hand_20261204_100940", "apple_v4_k1_hand_20261204_101159"
+    ],
+    "v4_val": [
+      "apple_v4_l_hand_20261204_101418", "apple_v4_l1_hand_20261204_101653",
+      "apple_v4_m_hand_20261204_101908", "apple_v4_m1_hand_20261204_102227",
+      "apple_v4_n_hand_20261204_102451"
+    ],
+    "v4_all": [
+      "apple_v4_a_hand_20261204_091707", "apple_v4_a1_hand_20261204_092049",
+      "apple_v4_b_hand_20261204_092324",
+      "apple_v4_c_hand_20261204_092953", "apple_v4_c1_hand_20261204_093209",
+      "apple_v4_d_hand_20261204_093428", "apple_v4_d1_hand_20261204_093709",
+      "apple_v4_e_hand_20261204_093957", "apple_v4_e1_hand_20261204_094218",
+      "apple_v4_f_hand_20261204_094433", "apple_v4_f1_hand_20261204_094655",
+      "apple_v4_h_hand_20261204_094922", "apple_v4_h1_hand_20261204_095138",
+      "apple_v4_i_hand_20261204_095426", "apple_v4_i1_hand_20261204_095906",
+      "apple_v4_j_hand_20261204_100217", "apple_v4_j1_hand_20261204_100647",
+      "apple_v4_k_hand_20261204_100940", "apple_v4_k1_hand_20261204_101159",
+      "apple_v4_l_hand_20261204_101418", "apple_v4_l1_hand_20261204_101653",
+      "apple_v4_m_hand_20261204_101908", "apple_v4_m1_hand_20261204_102227",
+      "apple_v4_n_hand_20261204_102451"
+    ]
+  }
+}

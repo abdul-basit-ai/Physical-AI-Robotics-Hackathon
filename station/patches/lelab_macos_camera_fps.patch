@@ -1,0 +1,44 @@
+--- a/lelab/lelab/record.py
++++ b/lelab/lelab/record.py
+@@ -138,6 +138,27 @@
+         # pygrabber) so a camera_index always opens the previewed device.
+         return Cv2Backends.DSHOW
+     return Cv2Backends.ANY
++
++
++def _make_opencv_fps_check_lenient() -> None:
++    """macOS only: AVFoundation refuses CAP_PROP_FPS and the OAK-D UVC bridge
++    always reports 60 fps, so lerobot's strict fps check aborts every recording.
++    Log a warning instead; the dataset still records at the requested fps."""
++    from lerobot.cameras.opencv.camera_opencv import OpenCVCamera
++
++    if getattr(OpenCVCamera, "_lelab_lenient_fps", False):
++        return
++    strict = OpenCVCamera._validate_fps
++
++    def _validate_fps(self):
++        try:
++            strict(self)
++        except RuntimeError as exc:
++            logger.warning("Camera fps not settable on macOS, continuing: %s", exc)
++
++    OpenCVCamera._validate_fps = _validate_fps
++    OpenCVCamera._lelab_lenient_fps = True
++
+ 
+ 
+ def _build_camera_configs(cameras: dict, default_backend) -> dict:
+@@ -147,8 +168,13 @@
+     camera; when omitted they fall back to `default_backend` and auto-detect.
+     """
+     from lerobot.cameras.configs import Cv2Backends
++    import platform as _platform
++
+     from lerobot.cameras.opencv import OpenCVCameraConfig
+ 
++    if _platform.system() == "Darwin":
++        _make_opencv_fps_check_lenient()
++
+     camera_configs: dict = {}
+     for camera_name, camera_data in cameras.items():
+         if camera_data.get("type") != "opencv":

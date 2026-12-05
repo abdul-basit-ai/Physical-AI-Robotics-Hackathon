@@ -1,0 +1,10 @@
+# jetson_lelab keeps the build recipe only. src/ and the checkpoint pieces are prepared locally (see README.md).
+/*
+!/.gitignore
+!/.dockerignore
+!/README.md
+!/Dockerfile
+!/Dockerfile.base
+!/Dockerfile.stageA
+!/start.sh
+!/wendy.json

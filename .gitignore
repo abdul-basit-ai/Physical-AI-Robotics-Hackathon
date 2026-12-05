@@ -1,0 +1,74 @@
+# Only the V4 research is published. Every other folder and file stays on disk, out of git.
+/*
+!/.gitignore
+!/README.md
+!/media/
+!/apple_il/
+!/deploy/
+!/station/
+!/jetson_lelab/
+
+# Root .gitignore: rules shared by every folder.
+# Each top-level folder also has its own .gitignore for folder-specific rules.
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+# LibreOffice / MS Office lock files
+.~lock.*#
+~$*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.cache/
+
+# --- Node ---
+node_modules/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Model weights and training outputs (too large for git; they live on HF Hub) ---
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.tar.part-*
+outputs/
+wandb/
+checkpoints/
+
+# --- Datasets / recordings ---
+*.mp4
+*.parquet
+*.hdf5
+*.h5
+
+# --- Logs ---
+*.log
+
+# --- Local Claude Code settings ---
+.claude/settings.local.json
+
+
+# Presentation decks and speaker notes (contain team photos and names)
+/*.pptx
+/Apple Picking - *.pdf

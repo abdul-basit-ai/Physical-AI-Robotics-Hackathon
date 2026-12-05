@@ -1,0 +1,11 @@
+{
+  "appId": "apple-lelab",
+  "platform": "linux",
+  "entitlements": [
+    { "type": "network", "mode": "host" },
+    { "type": "usb" },
+    { "type": "serial", "device": "ttyACM0" },
+    { "type": "camera", "mode": "direct" },
+    { "type": "persist", "name": "lelab-data", "path": "/data" }
+  ]
+}

@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git ffmpeg build-essential linux-libc-dev cmake pkg-config libusb-1.0-0 libglib2.0-0 libgl1 && rm -rf /var/lib/apt/lists/*
+# CPU build of torch keeps the image small enough to send through the Wendy tunnel.
+# Pin the versions LeRobot 0.6.0 accepts (torch<2.12): an unpinned CPU torch is too
+# new, and pip then swaps in PyPI's CUDA build (+3.4 GB of nvidia/triton libraries).
+RUN pip install --no-cache-dir "torch==2.11.0+cpu" "torchvision==0.26.0+cpu" --index-url https://download.pytorch.org/whl/cpu \
+ && pip freeze | grep -E "^torch(vision)?==" > /tmp/torch-constraints.txt
+CMD ["sleep", "infinity"]

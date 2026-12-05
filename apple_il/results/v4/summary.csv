@@ -1,0 +1,8 @@
+model,family,trained_on,mae_deg,tip_mm,tip_mm_grasp,deg_grasp,tip_mm_release,pump_extra_hold0,pump_extra_hold2,jerk,replan_jump_deg
+act_v3,ACT,V3,3.578,20.669,16.98,3.378,26.711,0,0,0.327,2.111
+act_v4,ACT,V4,1.68,10.556,9.493,2.014,15.668,0,0,0.169,1.535
+diffusion_v3,Diffusion,V3,3.941,33.049,28.358,3.199,30.085,0,0,0.525,2.758
+diffusion_v4,Diffusion,V4,1.994,15.12,13.781,2.395,19.015,40,7,0.312,2.003
+smolvla_v3,SmolVLA,V3,2.113,13.047,9.162,1.823,20.506,0,0,0.808,2.773
+smolvla_v3v10img,SmolVLA,V3+V1/V2,1.658,8.917,8.0,1.853,10.639,8,2,0.795,2.945
+smolvla_v4,SmolVLA,V4,1.165,7.461,6.385,1.146,11.74,83,12,0.488,1.791

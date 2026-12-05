@@ -1,0 +1,3 @@
+# station keeps the environment lock, the patches and the setup guide.
+*.orig
+*.rej

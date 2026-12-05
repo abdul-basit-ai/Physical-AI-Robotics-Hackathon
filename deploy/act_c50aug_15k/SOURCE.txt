@@ -1,0 +1,1 @@
+hack202612/act_fix8_c50_aug_apple_v3 checkpoints/015000/pretrained_model; n_action_steps 50 -> 10

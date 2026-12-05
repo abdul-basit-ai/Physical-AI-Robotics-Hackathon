@@ -1,0 +1,1 @@
+hack202612/diffusion_fix8_apple_v3 checkpoints/020000/pretrained_model; scheduler/steps/n_action_steps ('DDPM', None, 32) -> DDIM/10/8

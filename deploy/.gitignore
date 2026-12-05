@@ -1,0 +1,19 @@
+# deploy keeps the V4 models and the V3 baselines they are compared with, with every config and the Hub source. Weights come from the Hub.
+/*
+!/.gitignore
+!/README.md
+!/smolvla_v4aug_20k/
+!/smolvla_v4aug_10k/
+!/act_v4_c50aug_20k/
+!/diffusion_v4_ddim10_20k/
+# V3 checkpoints replayed by v4_analysis.py as the comparison baseline
+!/smolvla_aug_s3_20k/
+!/smolvla_v10img_20k/
+!/act_c50aug_15k/
+!/diffusion_ddim10_20k/
+/*/*
+!/*/config*.json
+!/*/train_config.json
+!/*/policy_preprocessor.json
+!/*/policy_postprocessor.json
+!/*/SOURCE.txt
