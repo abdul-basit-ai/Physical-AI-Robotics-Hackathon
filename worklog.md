@@ -18,13 +18,15 @@ Refresh the public README for the hackathon project and improve the descriptions
 ## Unfinished work
 
 - [ ] Revise and verify the root README.
-- [ ] Improve the five top-level folder descriptions.
+- [x] Improve the five top-level folder descriptions.
 - [ ] Verify the published changes on the default branch.
 
 ## Decisions
 
 - GitHub displays the last commit that touched each folder. Use a focused documentation commit per folder to update those messages while preserving shared history.
 
+- Present Fig. 4 as the featured figure, keep Figs. 1–3 and 5–6 with the replay table, and place the robot footage after the results.
+
 ## State
 
-The current README, release commit, and supporting documentation have been reviewed. The documentation edits are pending.
+Five folder documentation commits are on main. The revised root README has passed draft checks for figure order, icons, and relative links. Publishing and verification are pending.
