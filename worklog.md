@@ -17,9 +17,9 @@ Refresh the public README for the hackathon project and improve the descriptions
 
 ## Unfinished work
 
-- [ ] Revise and verify the root README.
+- [x] Revise and verify the root README.
 - [x] Improve the five top-level folder descriptions.
-- [ ] Verify the published changes on the default branch.
+- [x] Verify the published changes on the default branch.
 
 ## Decisions
 
@@ -29,4 +29,4 @@ Refresh the public README for the hackathon project and improve the descriptions
 
 ## State
 
-Five folder documentation commits are on main. The revised root README has passed draft checks for figure order, icons, and relative links. Publishing and verification are pending.
+The revised README and five folder guides are published on main. Verified the figure order, the single trophy, 32 relative references, and the latest commit message for each top-level folder.
