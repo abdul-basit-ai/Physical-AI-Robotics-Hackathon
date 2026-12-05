@@ -1,6 +1,6 @@
 # Deployable checkpoints
 
-Each folder holds a policy config ready for LeLab, with `n_action_steps` set to 10 so the policy re-plans every 10 frames (0.33 s), the setting that scored best in replay. The weights are not in git. Download the checkpoint named in each folder's `SOURCE.txt` and place it next to `config.json`.
+Start with `smolvla_v4aug_20k` to try the checkpoint with the lowest V4 replay error, or use the table to compare it with ACT and Diffusion Policy. Each folder contains a LeLab-ready config that re-plans every 10 frames (0.33 s) with `n_action_steps` set to 10. Download the weights identified in that folder’s `SOURCE.txt` and place them beside `config.json`.
 
 Errors are measured on the 15 held-out V4 demonstrations (recordings L, L1, M, M1 and N), as in [`summary.csv`](../apple_il/results/v4/summary.csv).
 
@@ -15,7 +15,7 @@ Errors are measured on the 15 held-out V4 demonstrations (recordings L, L1, M, M
 | `act_c50aug_15k` | ACT, chunk 50, image augmentation, 15k steps | V3 | 3.58° | 17.0 mm | 0 / 0 |
 | `diffusion_ddim10_20k` | Diffusion Policy sampled with 10 DDIM steps, 20k steps | V3 | 3.94° | 28.4 mm | 0 / 0 |
 
-The four V3 folders are the baselines that [`v4_analysis.py`](../apple_il/v4_analysis.py) compares the V4 models against.
+The three V3 checkpoints and the V10 checkpoint give [the replay analysis](../apple_il/v4_analysis.py) an earlier-data baseline for comparison with the V4 models.
 
 ## Rollout in LeLab
 
