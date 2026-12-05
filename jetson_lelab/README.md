@@ -1,6 +1,6 @@
 # LeLab on a Jetson
 
-This folder builds a Docker image that runs the patched LeLab station and our policies on a Jetson, deployed with the Wendy CLI. The image uses a CPU build of PyTorch pinned to `2.11.0+cpu`, so LeRobot v0.6.0 does not pull in the 3.4 GB CUDA build, and it ships each checkpoint as 200 MB pieces so no single upload runs long.
+Use this folder to run the hackathon’s LeLab station and policies on a Jetson with Docker and the Wendy CLI. The image pins the CPU build of PyTorch to `2.11.0+cpu` to keep LeRobot v0.6.0 from pulling in the 3.4 GB CUDA build. It ships the checkpoints in 200 MB pieces for uploads and reassembles them on the device at first start.
 
 | File | Role |
 |---|---|
