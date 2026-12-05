@@ -1,41 +1,82 @@
-# Learning selective apple picking from human demonstrations
+# Learning to pick apples from human demonstrations
 
-**Benelux Robotics Hackathon 2026, Challenge 2 by imec and Wageningen University & Research, Eindhoven, 3 to 4 December 2026**
+**Apple Picking · Challenge 2, Benelux Robotics Hackathon 2026**  
+*imec and Wageningen University & Research · Eindhoven · 3–4 December 2026*
 
 ![LeRobot 0.6.0](https://img.shields.io/badge/LeRobot-0.6.0-ffcc4d)
-![Policies](https://img.shields.io/badge/policies-SmolVLA%20%7C%20ACT%20%7C%20Diffusion-257de0)
-![Compute](https://img.shields.io/badge/NVIDIA%20H200-9.9%20GPU%20h-76b900)
-![Robot](https://img.shields.io/badge/robot-MechArm%20270%20M5-555555)
-![Python](https://img.shields.io/badge/python-3.12-3776ab)
+![Robot: MechArm 270 M5](https://img.shields.io/badge/robot-MechArm%20270%20M5-555555)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
 
-We taught a **MechArm 270 M5** with a suction cup to pick apples from an artificial tree by imitation learning alone. From 138 hand-guided demonstrations we trained 25 policies on Hugging Face GPUs and compared ACT, Diffusion Policy and SmolVLA on demonstrations they never saw. The best policy, **SmolVLA trained on V4**, follows the human's joints within **1.16°** and reaches the human's grasp point within **6.4 mm**.
+**The challenge.** Pick apples from an artificial tree with a vacuum gripper, place them in a box, and leave the pears and oranges in place. The arm needs to line up the suction cup, make a seal, and detach the apple without disturbing nearby fruit. [Hackathon brief](https://luma.com/hdg4ktrb)
 
-<table>
-  <tr>
-    <th width="34%">A human demonstrates</th>
-    <th width="33%">The policy acts on the arm</th>
-    <th width="33%">What the policy sees</th>
-  </tr>
-  <tr>
-    <td><img src="media/human_demonstration.gif" alt="A person guides the arm by hand to an apple and pulls it off the tree"></td>
-    <td><img src="media/policy_rollout.gif" alt="The arm reaches the apple on its own, seals the suction cup on it and pulls it off the magnet"></td>
-    <td><img src="media/policy_camera_view.gif" alt="The fixed camera's live view of the arm at the apple"></td>
-  </tr>
-  <tr>
-    <td><sub>Hand-guided V4 demonstration from the fixed OAK-D Lite, the only image the policy receives (2.5×)</sub></td>
-    <td><sub>The learned policy reaches the apple, seals the cup and pulls it off its magnet (1.6× and 2.6×)</sub></td>
-    <td><sub>The same rollout through the policy's camera (1.3×)</sub></td>
-  </tr>
-</table>
+**Our approach.** We guided a MechArm 270 M5 by hand and recorded camera frames, joint angles, and pump state. With around **80 hand-guided demonstrations** for the main study, we used LeRobot to train and compare **SmolVLA, ACT, and Diffusion Policy**. The learned policies use a fixed OAK-D Lite camera and the arm’s joint readings to predict how to move and when to activate the pump.
+
+**Why imitation learning?** Showing the arm a pick gives the policy examples of the approach angle, suction timing, and pull-away motion in one pass. That made it practical to teach and test the behavior with a small dataset during the two-day hackathon.
 
 ## At a glance
 
 | | |
 |---|---|
-| 🏆 **Best policy** | SmolVLA V4 with **1.16°** joint error and **6.4 mm** cup-tip error at the grasp |
-| 📉 **Study progress** | held-out error fell from **6.31°** for the first ACT model to **1.16°** |
-| 📊 **V4 data** | halved the error of every family, SmolVLA 2.11° → 1.16°, ACT 3.58° → 1.68°, Diffusion 3.94° → 1.99° |
-| ⚡ **Compute** | **25 jobs** in **19.3 GPU hours**, **9.9 h on NVIDIA H200** |
+| 🏆 **Best policy** | SmolVLA V4 reached **1.16°** mean joint error and **6.4 mm** cup-tip error near the grasp in held-out replay |
+| **Dataset** | V4 contains **72 episodes**, with **57** for training and **15** held out |
+| **What improved** | Training on V4 cut held-out joint error by roughly half across all three policy families |
+| **Compute** | **25 jobs** used **19.3 GPU hours**, including **9.9 hours** on an NVIDIA H200 |
+
+<p align="center">
+  <img src="apple_il/results/v4/V4_cup_path.png" width="760" alt="Human and SmolVLA V4 suction-cup paths with pump timing on held-out demonstration N-1">
+</p>
+
+**Fig. 4.** SmolVLA V4’s suction-cup path compared with the human demonstration on N-1, its hardest held-out grasp. The lower panel shows pump timing.
+
+## Results on 15 unseen V4 demonstrations
+
+Each checkpoint replayed the same held-out demonstrations. Lower error means the predicted motion followed the demonstration more closely. The robot footage below shows a pick on the physical setup.
+
+| Policy | Trained on | GPU | Joint error | Cup-tip error at grasp |
+|---|---|---|---:|---:|
+| **SmolVLA** | V4 | H200 | **1.16°** | **6.4 mm** |
+| SmolVLA | V10, V3 + corrected V1/V2 | H200 | 1.66° | 8.0 mm |
+| ACT, chunk 50 + augmentation | V4 | H200 | 1.68° | 9.5 mm |
+| Diffusion, 10 DDIM steps | V4 | H200 | 1.99° | 13.8 mm |
+| SmolVLA | V3 | A100 | 2.11° | 9.2 mm |
+| ACT, chunk 50 + augmentation | V3 | H200 | 3.58° | 17.0 mm |
+| Diffusion, 10 DDIM steps | V3 | A100 | 3.94° | 28.4 mm |
+
+<table>
+  <tr>
+    <td width="50%"><img src="apple_il/results/v4/V2_heldout_accuracy.png" alt="Held-out joint error by policy family and joint"><br><b>Fig. 1</b> Training on V4 cut joint error by roughly half across all three families.</td>
+    <td width="50%"><img src="apple_il/results/v4/V1_validation_curve.png" alt="Held-out error at each saved checkpoint"><br><b>Fig. 2</b> Dashed lines mark the best V3 model in each family.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img width="720" src="apple_il/results/v4/V3_per_demo.png" alt="Joint and cup-tip error for each held-out demonstration"><br><b>Fig. 3</b> Recording N produced the largest errors across the models.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="apple_il/results/v4/V5_transfer.png" alt="Joint error when V3 and V4 models are tested on the other setup"><br><b>Fig. 5</b> V3 models transferred better to V4 than V4 models did to V3.</td>
+    <td width="50%"><img src="apple_il/results/v4/V6_gap_speed.png" alt="Training and held-out error alongside inference time"><br><b>Fig. 6</b> SmolVLA stayed within the 333 ms re-planning budget on the station Mac.</td>
+  </tr>
+</table>
+
+See [full figure captions](apple_il/results/v4/FIGURES.md), [summary metrics](apple_il/results/v4/summary.csv), [per-demonstration scores](apple_il/results/v4/per_episode.csv), and [checkpoint scores](apple_il/results/v4/scores_by_checkpoint.csv).
+
+## Watch the arm pick
+
+<table>
+  <tr>
+    <th width="34%">Teaching the pick</th>
+    <th width="33%">The learned pick</th>
+    <th width="33%">The policy’s view</th>
+  </tr>
+  <tr>
+    <td><img src="media/human_demonstration.gif" alt="A teammate guides the arm by hand to pick an apple from the artificial tree"></td>
+    <td><img src="media/policy_rollout.gif" alt="The arm uses its suction cup to pull an apple off its magnet"></td>
+    <td><img src="media/policy_camera_view.gif" alt="Fixed OAK-D Lite camera view of the same policy rollout"></td>
+  </tr>
+  <tr>
+    <td><sub>A hand-guided V4 demonstration from the OAK-D Lite (2.5×).</sub></td>
+    <td><sub>The arm reaches, seals the cup, and pulls the apple off its magnet (1.6× and 2.6×).</sub></td>
+    <td><sub>The same pick from the policy’s only camera (1.3×).</sub></td>
+  </tr>
+</table>
 
 ## Method
 
@@ -75,67 +116,26 @@ flowchart LR
     style S5 fill:#f4f8fd,stroke:#c2c2c2
 ```
 
-- **Data.** LeLab recorded six joints, the pump and one camera at 30 fps while a teammate guided the arm. V4 recordings A to K (57 episodes) train and L, L1, M, M1 and N (15 episodes) are held out, as defined in [`v4_recipe.json`](apple_il/v4_recipe.json).
-- **Action lead.** Hand guiding stores where the arm *is*, so [`prepare_dataset.py`](apple_il/prepare_dataset.py) shifts every action 8 frames ahead to make it a target. This was the largest single gain.
-- **Training.** [`run_experiments.py`](apple_il/run_experiments.py) runs each policy as a Hugging Face Job on the exact LeRobot commit of the station, so every checkpoint loads on the robot unchanged.
-- **Evaluation.** [`eval_replay.py`](apple_il/eval_replay.py) replays held-out demonstrations exactly as a rollout re-plans and scores joint error, cup-tip error through the URDF and re-plan time on the station Mac.
-
-## Results on 15 unseen V4 demonstrations
-
-| Policy | Trained on | GPU | Joint error | Cup-tip error at grasp |
-|---|---|---|---|---|
-| 🥇 **SmolVLA** | V4 | H200 | **1.16°** | **6.4 mm** |
-| SmolVLA | V10, V3 + corrected V1/V2 | H200 | 1.66° | 8.0 mm |
-| ACT, chunk 50, aug | V4 | H200 | 1.68° | 9.5 mm |
-| Diffusion, 10 DDIM | V4 | H200 | 1.99° | 13.8 mm |
-| SmolVLA | V3 | A100 | 2.11° | 9.2 mm |
-| ACT, chunk 50, aug | V3 | H200 | 3.58° | 17.0 mm |
-| Diffusion, 10 DDIM | V3 | A100 | 3.94° | 28.4 mm |
-
-<table>
-  <tr>
-    <td width="50%"><img src="apple_il/results/v4/V2_heldout_accuracy.png" alt="Held-out V4 joint error for V3 and V4 models, overall and per joint"></td>
-    <td width="50%"><img src="apple_il/results/v4/V1_validation_curve.png" alt="Held-out V4 error at every checkpoint"></td>
-  </tr>
-  <tr>
-    <td><b>Fig. 1</b> Training on V4 halves the error of every family, SmolVLA is lowest on all five joints.</td>
-    <td><b>Fig. 2</b> Held-out error at every checkpoint. Dashed lines mark the best V3 model of each family.</td>
-  </tr>
-  <tr>
-    <td><img src="apple_il/results/v4/V3_per_demo.png" alt="Joint and cup-tip error for every held-out demonstration"></td>
-    <td><img src="apple_il/results/v4/V4_cup_path.png" alt="Suction-cup path of the best model against the human"></td>
-  </tr>
-  <tr>
-    <td><b>Fig. 3</b> Error for each held-out demonstration. Recording N is the hardest for every model.</td>
-    <td><b>Fig. 4</b> SmolVLA V4 cup path against the human on N-1, the hardest case, with the pump below.</td>
-  </tr>
-  <tr>
-    <td><img src="apple_il/results/v4/V5_transfer.png" alt="Joint error of V3 and V4 models on each other's test sets"></td>
-    <td><img src="apple_il/results/v4/V6_gap_speed.png" alt="Training against held-out error, and error against re-plan time"></td>
-  </tr>
-  <tr>
-    <td><b>Fig. 5</b> V3 models carry over to V4 but V4 models do not carry back, since V4 covers a narrower set of poses.</td>
-    <td><b>Fig. 6</b> Generalisation gap, and error against re-plan time. SmolVLA stays inside the 333 ms budget.</td>
-  </tr>
-</table>
-
-Full captions are in [`FIGURES.md`](apple_il/results/v4/FIGURES.md) and the numbers behind them in [`summary.csv`](apple_il/results/v4/summary.csv), [`per_episode.csv`](apple_il/results/v4/per_episode.csv) and [`scores_by_checkpoint.csv`](apple_il/results/v4/scores_by_checkpoint.csv).
+- **Record.** A teammate guided the arm while LeLab captured six joints, pump state, and a single camera stream at 30 fps. V4 recordings A–K supplied 57 training episodes. L, L1, M, M1, and N supplied 15 held-out episodes. See the [split recipe](apple_il/v4_recipe.json).
+- **Prepare.** Hand guiding records the arm’s current pose. We shifted the action labels eight frames ahead so each frame teaches the arm where to move next. See [dataset preparation](apple_il/prepare_dataset.py).
+- **Train.** We ran the three policy families as Hugging Face Jobs using the same LeRobot commit as the robot station, so the resulting checkpoints could load there directly. See the [experiment runner](apple_il/run_experiments.py).
+- **Evaluate.** We replayed held-out demonstrations with the rollout’s re-planning interval. We measured joint error, calculated cup-tip error from the robot model, and timed re-planning on the station Mac. See [replay evaluation](apple_il/eval_replay.py).
 
 ## The path to V4
 
-Twenty earlier runs on V3 (18 training and 3 held-out demonstrations) found the recipe, and its three strongest variants were retrained on V4.
+We used 20 runs on V3 (18 training and 3 held-out demonstrations) to refine the training recipe, then retrained the strongest variant of each policy on V4.
 
-The first two rounds, V1 and V2, were recorded with a wrong joint zero on the arm, so every joint reading was off by a fixed angle. Instead of discarding them we recovered the true joint angles from the camera images and merged the corrected V1 and V2 with V3. That merged set is **V10**, built by [`build_v10.py`](apple_il/build_v10.py).
+The arm’s joint zero was miscalibrated during V1 and V2, adding a fixed offset to the recorded angles. We used the camera footage to recover those angles and combined the corrected recordings with V3 to build **V10**. See the [V10 dataset builder](apple_il/build_v10.py).
 
 | Step on V3 | Held-out error | Lesson |
 |---|---|---|
-| First ACT model | 6.31° | baseline |
-| + 8-frame action lead, wrist fix | 4.91° | labels must lead the robot |
-| + ACT chunk 20 instead of 100 | 3.76° | short chunks track closer |
-| + image augmentation | 3.27° | augmentation helps with little data |
-| SmolVLA instead of ACT | 2.72° | a pretrained VLA wins on few demos |
-| + augmentation, 3 seeds | **2.01° ± 0.02** | the recipe carried into V4 |
-| + 45 corrected V1/V2 demos (V10) | 1.42° | mis-calibrated data can be repaired from video |
+| First ACT model | 6.31° | Starting point |
+| + 8-frame action lead, wrist fix | 4.91° | Targets should lead the motion |
+| + ACT chunk 20 instead of 100 | 3.76° | Shorter chunks followed the demonstrations more closely |
+| + image augmentation | 3.27° | Augmentation helped on the small dataset |
+| SmolVLA instead of ACT | 2.72° | The pretrained model tracked the demonstrations more closely |
+| + augmentation, 3 seeds | **2.01° ± 0.02** | Results were consistent across seeds |
+| + 45 corrected V1/V2 demos (V10) | 1.42° | Video helped recover miscalibrated recordings |
 
 | GPU | Jobs | GPU hours | Used for |
 |---|---|---|---|
@@ -148,14 +148,14 @@ A 20k-step run on one H200 took about 70 to 85 minutes for SmolVLA and Diffusion
 
 ## What we learned
 
-1. **The action label matters more than the architecture.** An 8-frame lead turned recorded poses into targets.
-2. **A pretrained VLA wins with few demonstrations.** SmolVLA was best on V3 and V4 and fits the 333 ms re-plan budget.
-3. **More data of one scene halves error but narrows the policy.** The next dataset should vary apple and tree placement.
-4. **Replay ranks checkpoints, the arm ranks policies.** On the real arm V4 policies followed the demonstrated path regardless of apple position.
+1. **Eight frames made a difference.** Shifting the labels gave the policy a destination to predict from each observed pose.
+2. **SmolVLA tracked the demonstrations most closely.** It led the replay comparison on V3 and V4 and stayed within the 333 ms re-planning budget on the station Mac.
+3. **Scene variety matters.** V4 training improved replay accuracy in the V4 setup. On the arm, V4 policies tended to repeat the demonstrated path when the apple moved. Training across more apple and tree placements is the next step toward a more adaptable pick.
+4. **Replay and hardware trials answer different questions.** Replay measures how closely a policy follows a demonstration. Physical trials measure whether the arm reaches, grasps, detaches, and places the intended fruit. See the [arm-trial protocol](apple_il/ARM_TRIALS.md).
 
 ## Models and datasets
 
-Hosted in the [`hack202612`](https://huggingface.co/hack202612) organisation on Hugging Face, private to the team.
+The checkpoints and datasets below are hosted in the private [hack202612 Hugging Face organization](https://huggingface.co/hack202612). The deployment configs are available in this repository.
 
 | Model | V4 joint error | Config |
 |---|---|---|
@@ -171,24 +171,15 @@ Hosted in the [`hack202612`](https://huggingface.co/hack202612) organisation on 
 
 `fix8` marks actions shifted 8 frames ahead. Each `deploy/` folder holds the policy config with `n_action_steps` = 10 and a `SOURCE.txt` naming its Hub checkpoint.
 
-<details>
-<summary><b>Repository layout</b></summary>
+## Repository layout
 
-| Path | Contents |
+| Folder | What you’ll find |
 |---|---|
-| [`apple_il/v4_recipe.json`](apple_il/v4_recipe.json) | V4 recordings, split and data fixes |
-| [`build_v4.py`](apple_il/build_v4.py), [`prepare_dataset.py`](apple_il/prepare_dataset.py), [`build_v10.py`](apple_il/build_v10.py) | build the training sets, where V10 is V3 plus V1 and V2 with corrected calibration |
-| [`run_experiments.py`](apple_il/run_experiments.py), [`job_status.py`](apple_il/job_status.py) | launch and monitor Hugging Face Jobs |
-| [`eval_replay.py`](apple_il/eval_replay.py), [`v4_analysis.py`](apple_il/v4_analysis.py) | held-out replay and analysis |
-| [`v4_slide_figs.py`](apple_il/v4_slide_figs.py), [`analysis_plots.py`](apple_il/analysis_plots.py), [`fig_style.py`](apple_il/fig_style.py) | figures |
-| [`apple_il/results/v4/`](apple_il/results/v4) | figures, captions, metrics and replay arrays |
-| [`camera_overlay.py`](apple_il/camera_overlay.py), [`view_oakd.py`](apple_il/view_oakd.py) | camera assist that blends the training view over the live feed to restore the camera and tree placement |
-| [`policy_rollout.py`](apple_il/policy_rollout.py), [`ARM_TRIALS.md`](apple_il/ARM_TRIALS.md), [`arm_trials.py`](apple_il/arm_trials.py) | real-arm trials with optional wrist-camera grasp judging |
-| [`deploy/`](deploy/README.md) | configs of the V4 checkpoints and four V3 baselines |
-| [`station/`](station/README.md) | locked LeLab environment, our two patches and rollout settings |
-| [`jetson_lelab/`](jetson_lelab/README.md) | Docker recipe for running the station on a Jetson |
-
-</details>
+| [`apple_il/`](apple_il/README.md) | The experiment from raw recordings to trained policies, replay scores, and plots. Start here to reproduce the comparison. |
+| [`deploy/`](deploy/README.md) | Pick a checkpoint and see which weights to download and how to load it into LeLab. |
+| [`jetson_lelab/`](jetson_lelab/README.md) | Build and launch the LeLab station on a Jetson with the Wendy CLI. |
+| [`media/`](media/README.md) | Watch a teammate guide the arm, then see the learned pick from two viewpoints. |
+| [`station/`](station/README.md) | Set up the hackathon workstation, connect the camera, and line up the scene before a rollout. |
 
 <details>
 <summary><b>Reproduce</b></summary>
