@@ -11,53 +11,6 @@
 
 **Our approach.** We guided a MechArm 270 M5 by hand and recorded camera frames, joint angles, and pump state. With around **80 hand-guided demonstrations** for the main study, we used LeRobot to train and compare **SmolVLA, ACT, and Diffusion Policy**. The learned policies use a fixed OAK-D Lite camera and the arm’s joint readings to predict how to move and when to activate the pump.
 
-**Why imitation learning?** Showing the arm a pick gives the policy examples of the approach angle, suction timing, and pull-away motion in one pass. That made it practical to teach and test the behavior with a small dataset during the two-day hackathon.
-
-## At a glance
-
-| | |
-|---|---|
-| 🏆 **Best policy** | SmolVLA V4 reached **1.16°** mean joint error and **6.4 mm** cup-tip error near the grasp in held-out replay |
-| **Dataset** | V4 contains **72 episodes**, with **57** for training and **15** held out |
-| **What improved** | Training on V4 cut held-out joint error by roughly half across all three policy families |
-| **Compute** | **25 jobs** used **19.3 GPU hours**, including **9.9 hours** on an NVIDIA H200 |
-
-<p align="center">
-  <img src="apple_il/results/v4/V4_cup_path.png" width="760" alt="Human and SmolVLA V4 suction-cup paths with pump timing on held-out demonstration N-1">
-</p>
-
-**Fig. 4.** SmolVLA V4’s suction-cup path compared with the human demonstration on N-1, its hardest held-out grasp. The lower panel shows pump timing.
-
-## Results on 15 unseen V4 demonstrations
-
-Each checkpoint replayed the same held-out demonstrations. Lower error means the predicted motion followed the demonstration more closely. The robot footage below shows a pick on the physical setup.
-
-| Policy | Trained on | GPU | Joint error | Cup-tip error at grasp |
-|---|---|---|---:|---:|
-| **SmolVLA** | V4 | H200 | **1.16°** | **6.4 mm** |
-| SmolVLA | V10, V3 + corrected V1/V2 | H200 | 1.66° | 8.0 mm |
-| ACT, chunk 50 + augmentation | V4 | H200 | 1.68° | 9.5 mm |
-| Diffusion, 10 DDIM steps | V4 | H200 | 1.99° | 13.8 mm |
-| SmolVLA | V3 | A100 | 2.11° | 9.2 mm |
-| ACT, chunk 50 + augmentation | V3 | H200 | 3.58° | 17.0 mm |
-| Diffusion, 10 DDIM steps | V3 | A100 | 3.94° | 28.4 mm |
-
-<table>
-  <tr>
-    <td width="50%"><img src="apple_il/results/v4/V2_heldout_accuracy.png" alt="Held-out joint error by policy family and joint"><br><b>Fig. 1</b> Training on V4 cut joint error by roughly half across all three families.</td>
-    <td width="50%"><img src="apple_il/results/v4/V1_validation_curve.png" alt="Held-out error at each saved checkpoint"><br><b>Fig. 2</b> Dashed lines mark the best V3 model in each family.</td>
-  </tr>
-  <tr>
-    <td colspan="2"><img width="720" src="apple_il/results/v4/V3_per_demo.png" alt="Joint and cup-tip error for each held-out demonstration"><br><b>Fig. 3</b> Recording N produced the largest errors across the models.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="apple_il/results/v4/V5_transfer.png" alt="Joint error when V3 and V4 models are tested on the other setup"><br><b>Fig. 5</b> V3 models transferred better to V4 than V4 models did to V3.</td>
-    <td width="50%"><img src="apple_il/results/v4/V6_gap_speed.png" alt="Training and held-out error alongside inference time"><br><b>Fig. 6</b> SmolVLA stayed within the 333 ms re-planning budget on the station Mac.</td>
-  </tr>
-</table>
-
-See [full figure captions](apple_il/results/v4/FIGURES.md), [summary metrics](apple_il/results/v4/summary.csv), [per-demonstration scores](apple_il/results/v4/per_episode.csv), and [checkpoint scores](apple_il/results/v4/scores_by_checkpoint.csv).
-
 ## Watch the arm pick
 
 <table>
@@ -77,6 +30,23 @@ See [full figure captions](apple_il/results/v4/FIGURES.md), [summary metrics](ap
     <td><sub>The same pick from the policy’s only camera (1.3×).</sub></td>
   </tr>
 </table>
+
+**Why imitation learning?** Showing the arm a pick gives the policy examples of the approach angle, suction timing, and pull-away motion in one pass. That made it practical to teach and test the behavior with a small dataset during the two-day hackathon.
+
+## At a glance
+
+| | |
+|---|---|
+| 🏆 **Best policy** | SmolVLA V4 reached **1.16°** mean joint error and **6.4 mm** cup-tip error near the grasp in held-out replay |
+| **Dataset** | V4 contains **72 episodes**, with **57** for training and **15** held out |
+| **What improved** | Training on V4 cut held-out joint error by roughly half across all three policy families |
+| **Compute** | **25 jobs** used **19.3 GPU hours**, including **9.9 hours** on an NVIDIA H200 |
+
+<p align="center">
+  <img src="apple_il/results/v4/V4_cup_path.png" width="760" alt="Human and SmolVLA V4 suction-cup paths with pump timing on held-out demonstration N-1">
+</p>
+
+**Fig. 4.** SmolVLA V4’s suction-cup path compared with the human demonstration on N-1, its hardest held-out grasp. The lower panel shows pump timing.
 
 ## Method
 
@@ -120,6 +90,36 @@ flowchart LR
 - **Prepare.** Hand guiding records the arm’s current pose. We shifted the action labels eight frames ahead so each frame teaches the arm where to move next. See [dataset preparation](apple_il/prepare_dataset.py).
 - **Train.** We ran the three policy families as Hugging Face Jobs using the same LeRobot commit as the robot station, so the resulting checkpoints could load there directly. See the [experiment runner](apple_il/run_experiments.py).
 - **Evaluate.** We replayed held-out demonstrations with the rollout’s re-planning interval. We measured joint error, calculated cup-tip error from the robot model, and timed re-planning on the station Mac. See [replay evaluation](apple_il/eval_replay.py).
+
+## Results on 15 unseen V4 demonstrations
+
+Each checkpoint replayed the same held-out demonstrations. Lower error means the predicted motion followed the demonstration more closely. The footage above shows a pick on the physical setup.
+
+| Policy | Trained on | GPU | Joint error | Cup-tip error at grasp |
+|---|---|---|---:|---:|
+| **SmolVLA** | V4 | H200 | **1.16°** | **6.4 mm** |
+| SmolVLA | V10, V3 + corrected V1/V2 | H200 | 1.66° | 8.0 mm |
+| ACT, chunk 50 + augmentation | V4 | H200 | 1.68° | 9.5 mm |
+| Diffusion, 10 DDIM steps | V4 | H200 | 1.99° | 13.8 mm |
+| SmolVLA | V3 | A100 | 2.11° | 9.2 mm |
+| ACT, chunk 50 + augmentation | V3 | H200 | 3.58° | 17.0 mm |
+| Diffusion, 10 DDIM steps | V3 | A100 | 3.94° | 28.4 mm |
+
+<table>
+  <tr>
+    <td width="50%"><img src="apple_il/results/v4/V2_heldout_accuracy.png" alt="Held-out joint error by policy family and joint"><br><b>Fig. 1</b> Training on V4 cut joint error by roughly half across all three families.</td>
+    <td width="50%"><img src="apple_il/results/v4/V1_validation_curve.png" alt="Held-out error at each saved checkpoint"><br><b>Fig. 2</b> Dashed lines mark the best V3 model in each family.</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img width="720" src="apple_il/results/v4/V3_per_demo.png" alt="Joint and cup-tip error for each held-out demonstration"><br><b>Fig. 3</b> Recording N produced the largest errors across the models.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="apple_il/results/v4/V5_transfer.png" alt="Joint error when V3 and V4 models are tested on the other setup"><br><b>Fig. 5</b> V3 models transferred better to V4 than V4 models did to V3.</td>
+    <td width="50%"><img src="apple_il/results/v4/V6_gap_speed.png" alt="Training and held-out error alongside inference time"><br><b>Fig. 6</b> SmolVLA stayed within the 333 ms re-planning budget on the station Mac.</td>
+  </tr>
+</table>
+
+See [full figure captions](apple_il/results/v4/FIGURES.md), [summary metrics](apple_il/results/v4/summary.csv), [per-demonstration scores](apple_il/results/v4/per_episode.csv), and [checkpoint scores](apple_il/results/v4/scores_by_checkpoint.csv).
 
 ## The path to V4
 
