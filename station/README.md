@@ -1,6 +1,6 @@
 # Robot station setup
 
-This folder holds everything needed to rebuild the robot station we used for recording and rollouts. The station runs LeLab, a web interface for LeRobot, together with the MechArm 270 M5 adapter. Both come from the organisers' station bundle (`IMECHackathon2026`). The bundle itself is not in this repository. This folder adds its locked environment and the two patches we made on top of it.
+Start with the organizers’ `IMECHackathon2026` bundle, which provides the LeLab interface and the MechArm 270 M5 adapter. Use the files here to recreate the versions we used for recording and rollouts. The locked environment pins the dependencies, and two patches handle the macOS camera frame-rate check and the pump’s minimum on-time.
 
 | Path | Contents |
 |---|---|
