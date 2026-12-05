@@ -21,7 +21,7 @@ Refresh the public README for the hackathon project and improve the descriptions
 - [x] Revise and verify the root README.
 - [x] Improve the five top-level folder descriptions.
 - [x] Verify the published changes on the default branch.
-- [ ] Publish and verify the confirmed section order.
+- [x] Publish and verify the confirmed section order.
 
 ## Decisions
 
@@ -31,4 +31,4 @@ Refresh the public README for the hackathon project and improve the descriptions
 
 ## State
 
-The revised README and five folder guides are published on main. Verified the figure order, the single trophy, 32 relative references, and the latest commit message for each top-level folder. The confirmed section order is prepared for publication.
+The revised README and five folder guides are published on main. Verified the figure order, the single trophy, 32 relative references, and the latest commit message for each top-level folder. The confirmed order is published and verified on main. The three GIFs precede Why imitation learning, Fig. 4 follows At a glance, and Method precedes Results.
